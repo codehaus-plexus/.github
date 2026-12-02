@@ -40,7 +40,7 @@ on:
         default: '[ "ubuntu-latest", "windows-latest", "macos-latest" ]'
         type: string
       macos-pull-requests:
-        description: 'also build the macos entries of os-matrix on pull requests and on branches other than the default one; by default macos builds only on pushes to the default branch, because the hosted macos runners are short of capacity'
+        description: 'also build the macos entries of os-matrix on pull requests and on topic branches; by default macos builds only on pushes to the default branch and to maintenance branches (*.x), because the hosted macos runners are short of capacity'
         required: false
         default: false
         type: boolean
@@ -87,11 +87,12 @@ jobs:
     steps:
       # The Linux runners have no JDK 8 in the tool cache, and the Temurin 8 download fails now and
       # then (HTTP 403, checksum mismatch): build JDK 8 on Linux with Zulu. Windows keeps its cached Temurin 8.
-      # macOS builds only on pushes to the default branch unless the caller sets macos-pull-requests:
-      # the hosted macOS runners are short of capacity, and queued jobs are cancelled after 15 minutes or more.
+      # macOS builds only on pushes to the default branch and to maintenance branches (*.x) unless the caller
+      # sets macos-pull-requests: the hosted macOS runners are short of capacity, and queued jobs are
+      # cancelled after 15 minutes or more.
       - id: matrix
         env:
-          MACOS: ${{ inputs.macos-pull-requests || (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch) }}
+          MACOS: ${{ inputs.macos-pull-requests || (github.event_name == 'push' && (github.ref_name == github.event.repository.default_branch || endsWith(github.ref_name, '.x'))) }}
           OS_MATRIX: ${{ inputs.os-matrix }}
           JDK_MATRIX: ${{ inputs.jdk-matrix }}
           DISTRIBUTION_MATRIX: ${{ inputs.jdk-distribution-matrix }}
