@@ -39,7 +39,7 @@ Includes to build matrix:
     with:
       matrix-include: >
         [ 
-          {"jdk": "25", "os": "ubuntu-latest", distribution: "temurin" } # include latest Java 25 on Ubuntu
+          {"jdk": "25", "os": "ubuntu-26.04", distribution: "temurin" } # include latest Java 25 on Ubuntu
         ]
 ```
 

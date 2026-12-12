@@ -47,7 +47,7 @@ on:
       os-matrix:
         description: 'os matrix as json array'
         required: false
-        default: '[ "ubuntu-latest", "windows-latest", "macos-latest" ]'
+        default: '[ "ubuntu-26.04", "windows-latest", "macos-latest" ]'
         type: string
       macos-pull-requests:
         description: 'also build the macos entries of os-matrix on pull requests and on topic branches; by default macos builds only on pushes to the default branch and to maintenance branches (*.x), because the hosted macos runners are short of capacity'
@@ -103,7 +103,7 @@ on:
 jobs:
   matrix:
     name: Matrix
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions: {}
     outputs:
       os: ${{ steps.matrix.outputs.os }}
