@@ -32,7 +32,17 @@ on:
       maven-version:
         description: The Maven version of every build
         required: false
-        default: '3.10.0'
+        default: '3.10.2'
+        type: string
+      maven4-enabled:
+        description: 'also build with Maven 4 (maven4-version) on every JDK of 17 or later'
+        required: false
+        default: false
+        type: boolean
+      maven4-version:
+        description: 'the Maven 4 version of the maven4-enabled builds'
+        required: false
+        default: '4.0.0-rc-7'
         type: string
       os-matrix:
         description: 'os matrix as json array'
@@ -74,6 +84,21 @@ on:
         required: false
         default: 'temurin'
         type: string
+      jdk-ea:
+        description: 'early-access JDK for one extra Linux build, empty for none; a failure there is reported but does not fail the workflow'
+        required: false
+        default: '28-ea'
+        type: string
+      jdk-ea-distribution:
+        description: 'setup-java distribution of the early-access JDK'
+        required: false
+        default: 'oracle-openjdk'
+        type: string
+      jdk-ea-preview:
+        description: 'run the early-access build with --enable-preview'
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   matrix:
@@ -124,6 +149,11 @@ jobs:
       matrix-include: ${{ needs.matrix.outputs.include }}
       jdk-distribution-matrix: ${{ inputs.jdk-distribution-matrix }}
       maven-matrix: ${{ format('["{0}"]', inputs.maven-version) }}
+      maven4-enabled: ${{ inputs.maven4-enabled }}
+      maven4-version: ${{ inputs.maven4-version }}
+      jdk-ea: ${{ inputs.jdk-ea }}
+      jdk-ea-distribution: ${{ inputs.jdk-ea-distribution }}
+      jdk-ea-preview: ${{ inputs.jdk-ea-preview }}
       ff-maven: ${{ inputs.maven-version }}
       ff-jdk: ${{ inputs.jdk-fast-fail-build }}
       ff-jdk-distribution: ${{ inputs.jdk-distribution-fast-fail-build }}
