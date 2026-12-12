@@ -43,6 +43,16 @@ Includes to build matrix:
         ]
 ```
 
+Early-access JDK: every build adds one Linux job on `28-ea` whose failure does not fail the workflow.
+Pick another early-access version, or turn it off with an empty value:
+
+```yaml
+...
+    uses: codehaus-plexus/.github/.github/workflows/maven.yml@master (or tag)
+    with:
+      jdk-ea: ''
+```
+
 # Usage release-drafter
 
 To have the github release filled with Pull request content
