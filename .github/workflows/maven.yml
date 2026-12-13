@@ -90,9 +90,9 @@ on:
         default: '28-ea'
         type: string
       jdk-ea-distribution:
-        description: 'setup-java distribution of the early-access JDK'
+        description: 'setup-java distribution of the early-access JDK; temurin, as for the other builds, because oracle-openjdk installs under a path with a space that breaks tests using JAVA_HOME unquoted'
         required: false
-        default: 'oracle-openjdk'
+        default: 'temurin'
         type: string
       jdk-ea-preview:
         description: 'run the early-access build with --enable-preview'
