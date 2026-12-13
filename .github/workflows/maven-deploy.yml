@@ -1,6 +1,6 @@
 name: Deploy
 
-# clare all permissions for GITHUB_TOKEN
+# clear all permissions for GITHUB_TOKEN
 permissions: {}
 
 on:
@@ -9,7 +9,7 @@ on:
       maven-version:
         description: 'The Maven version used during build job'
         required: false
-        default: '3.9.11'
+        default: '3.10.2'
         type: string
 
       jdk-version:
@@ -45,7 +45,7 @@ jobs:
       github.ref == inputs.branch-to-deploy &&
       !startsWith(github.event.head_commit.message , '[maven-release-plugin] prepare release')
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout
@@ -63,12 +63,25 @@ jobs:
           server-username: MAVEN_DEPLOY_UID
           server-password: MAVEN_DEPLOY_PWD
 
+      # downloads Maven from Central and checks its SHA-512, so the build does not depend on the
+      # runner image shipping a Maven of its own
       - name: Set up Maven
-        run: mvn --errors --batch-mode --show-version org.apache.maven.plugins:maven-wrapper-plugin:3.2.0:wrapper "-Dtype=only-script" "-Dmaven=${{ inputs.maven-version }}"
+        env:
+          MAVEN_VERSION: ${{ inputs.maven-version }}
+        run: |
+          url="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$MAVEN_VERSION/apache-maven-$MAVEN_VERSION-bin.tar.gz"
+          archive="$RUNNER_TEMP/apache-maven-$MAVEN_VERSION-bin.tar.gz"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --output "$archive" "$url"
+          expected="$(curl --fail --silent --show-error --location --retry 5 --retry-all-errors "$url.sha512" | cut -d ' ' -f 1)"
+          actual="$(sha512sum "$archive" | cut -d ' ' -f 1)"
+          [ "$expected" = "$actual" ] || { echo "::error::sha512 mismatch for $url"; exit 1; }
+          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/apache-maven-$MAVEN_VERSION/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/apache-maven-$MAVEN_VERSION/bin/mvn" --batch-mode --version
 
       - name: Publish Snapshot
         run: echo "deploy skipped temporally"
-#        run: ./mvnw -e -B -V deploy -DskipTests
+#        run: mvn -e -B -V deploy -DskipTests
         env:
           MAVEN_DEPLOY_UID: ${{ secrets.MAVEN_DEPLOY_UID }}
           MAVEN_DEPLOY_PWD: ${{ secrets.MAVEN_DEPLOY_PWD }}
