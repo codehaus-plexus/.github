@@ -3,10 +3,11 @@ Thanks for contributing. A few things that make review quick:
 
   - one concern per pull request
   - run `mvn spotless:apply` before pushing, or CI will fail on formatting
+  - the title becomes the release note line, so describe the change for a user
   - these libraries are consumed transitively across the Maven ecosystem, so if this
     changes public API, please say so below and expect a conversation about it
 
-The repository's AGENTS.md lists the commands and what must pass.
+If the repository has an AGENTS.md, read it: it says what is easy to miss there.
 Full guide: https://github.com/codehaus-plexus/.github/blob/master/CONTRIBUTING.md
 -->
 

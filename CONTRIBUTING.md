@@ -28,7 +28,7 @@ CI runs that across JDK 8, 21, and 25 on Linux and Windows, using Maven 3.10.0; 
 
 Use Maven 3.9.0 or later. Releases have required it for some time, and from `plexus-pom` 27 the ordinary build enforces it as well, so an older Maven fails at `enforce-maven-version` rather than part-way through. This is a build-side requirement only. It says nothing about the Maven version that can consume the released artifacts.
 
-Some repositories keep integration tests behind a profile, usually `-Prun-its`. Check the repository's own README and AGENTS.md files; AGENTS.md lists the commands its build needs.
+Some repositories keep integration tests behind a profile, usually `-Prun-its`. Check the repository's README, and its AGENTS.md if it has one: that file says what is easy to miss in the repository.
 
 ## Java baseline
 
@@ -44,7 +44,7 @@ The build enforces formatting, so don't hand-format, and don't reformat code you
 mvn spotless:apply
 ```
 
-That command applies [palantir-java-format](https://github.com/palantir/palantir-java-format), sorts imports, and tidies POM files. When CI fails on `spotless:check`, running the command and committing the result is the whole fix.
+That command applies [palantir-java-format](https://github.com/palantir/palantir-java-format), sorts imports, and tidies POM files. A local build on JDK 17 or later formats the code as it runs; on an older JDK the formatter is skipped, so build with JDK 17 or later before you push. When CI fails on `spotless:check`, running the command and committing the result is the whole fix.
 
 Older documentation tells you to import the `maven-eclipse-codestyle.xml` or `maven-idea-codestyle.xml` file into your IDE. That advice predates Spotless and no longer reflects what the build enforces.
 
@@ -60,8 +60,10 @@ A pull request is easier to review when it does the following:
 
 - Covers one concern. Mechanical cleanups and behavior changes in the same diff are harder to review and slower to merge.
 - Explains why in the description. The what is visible in the diff.
-- Adds a test. If the change is genuinely untestable, say so and say why.
+- Adds a test. A bug fix carries a test that fails without the fix. If the change is genuinely untestable, say so and say why.
+- Updates the Javadoc and site pages that describe what it changes.
 - Keeps the public API compatible. The whole Maven plugin ecosystem consumes these artifacts transitively, so a source-incompatible or binary-incompatible change needs discussion in an issue first. Deprecate rather than remove, and say in the deprecation javadoc what to use instead.
+- Has a title that describes the change for a user. Release notes are built from pull request titles and labels.
 - References the issue it addresses, if there is one.
 
 Maintainers may squash on merge, so a tidy commit history within a branch isn't necessary.
