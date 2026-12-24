@@ -28,7 +28,7 @@ CI runs that across JDK 8, 21, and 25 on Linux and Windows, using Maven 3.10.0; 
 
 Use Maven 3.9.0 or later. Releases have required it for some time, and from `plexus-pom` 27 the ordinary build enforces it as well, so an older Maven fails at `enforce-maven-version` rather than part-way through. This is a build-side requirement only. It says nothing about the Maven version that can consume the released artifacts.
 
-Some repositories keep integration tests behind a profile, usually `-Prun-its`. Check the repository's own README file.
+Some repositories keep integration tests behind a profile, usually `-Prun-its`. Check the repository's own README and AGENTS.md files; AGENTS.md lists the commands its build needs.
 
 ## Java baseline
 
