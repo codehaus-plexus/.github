@@ -3,69 +3,47 @@
 
 # Usage github build action
 
-Create GitHub workflow (in in `.github/workflows/maven.yml` ) in project with content:
+Create `.github/workflows/maven.yml`. Replace `master` with a tag to pin a release.
 
 ```yaml
 name: Verify
-
 on: [push, pull_request]
-
 jobs:
   build:
-    name: Verify
-    uses: codehaus-plexus/.github/.github/workflows/maven.yml@master (or tag)
-
+    uses: codehaus-plexus/.github/.github/workflows/maven.yml@master
 ```
 
-Excludes from build matrix:
+Add `with` alongside `uses` in the build job. Both matrix inputs take JSON arrays.
+This example skips JDK 8 on Windows and adds JDK 17 on Ubuntu.
 
 ```yaml
-...
-    uses: codehaus-plexus/.github/.github/workflows/maven.yml@master (or tag)
-    with:
-      matrix-exclude: >
-        [ 
-          {"jdk": "8"},   # exclude jdk 8 from all builds
-          {"os": "windows-latest"}, # exclude windows from all builds
-          {"jdk": "8", "os": "windows-latest"} # exclude jdk 8 on windows
-        ]
+with:
+  matrix-exclude: '[{"jdk": "8", "os": "windows-latest"}]'
+  matrix-include: '[{"jdk": "17", "os": "ubuntu-26.04", "distribution": "temurin"}]'
 ```
 
-Includes to build matrix:
+To exclude JDK 8 on every OS, use `[{"jdk": "8"}]`. To exclude all Windows jobs,
+use `[{"os": "windows-latest"}]`.
+
+The optional early-access Linux job defaults to `28-ea`. Set `jdk-ea` under the same
+`with` key to select another version or disable the job with an empty string.
 
 ```yaml
-...
-    uses: codehaus-plexus/.github/.github/workflows/maven.yml@master (or tag)
-    with:
-      matrix-include: >
-        [ 
-          {"jdk": "25", "os": "ubuntu-26.04", distribution: "temurin" } # include latest Java 25 on Ubuntu
-        ]
-```
-
-Early-access JDK: every build adds one Linux job on `28-ea` whose failure does not fail the workflow.
-Pick another early-access version, or turn it off with an empty value:
-
-```yaml
-...
-    uses: codehaus-plexus/.github/.github/workflows/maven.yml@master (or tag)
-    with:
-      jdk-ea: ''
+with:
+  jdk-ea: ''
 ```
 
 # Usage release-drafter
 
-To have the github release filled with Pull request content
-
-in `.github` create a file `release-drafter.yml` with such content
-```
+Set the project tag format in `.github/release-drafter.yml`.
+```yaml
 _extends: .github
-tag-template: plexus-utils-$NEXT_MINOR_VERSION (your tag name format)
+tag-template: plexus-utils-$NEXT_MINOR_VERSION
 ```
 
-in `.github/workflows/release-drafter.yml`
+Call the shared workflow from `.github/workflows/release-drafter.yml`.
 
-```
+```yaml
 name: Release Drafter
 on:
   push:
