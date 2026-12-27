@@ -30,7 +30,7 @@ body:
     attributes:
       label: How can we reproduce it?
       description: >
-        A minimal project, a failing test, or a short code snippet, and the command you ran. Run it yourself before you post it.
+        Give the artifact, JDK and a minimal Java example or failing test with the command you ran. Check the result before filing. Mention the OS and filesystem when relevant.
     validations:
       required: true
 
