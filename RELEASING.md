@@ -41,7 +41,7 @@ Every build, not just a release, needs Maven **3.9.0** or later: the parent POM 
 
 Afterwards:
 
-1. Check the [release drafter](https://github.com/codehaus-plexus/.github/blob/master/.github/workflows/release-drafter.yml) draft on the GitHub releases page, edit it into shape, and publish it once Central serves the POM. Release notes live on GitHub releases, not in the repository.
+1. Check the [release drafter](https://github.com/codehaus-plexus/.github/blob/master/.github/workflows/release-drafter.yml) draft on the GitHub releases page, write the summary above the `<!-- release-drafter:start -->` line, and publish it once Central serves the POM. Everything between that line and `<!-- release-drafter:end -->` is replaced on the next push. Release notes live on GitHub releases, not in the repository.
 2. Publish the site, so the Javadoc and dependency reports on the site match what is now on Central. See below.
 
 A release from a maintenance branch such as `plexus-utils-3.x` works the same way, with two differences. Release drafter keeps a separate draft for each branch, so edit that draft rather than creating a second one, and publish it with "Set as the latest release" cleared so the default branch's release stays the latest. Skip the site: each repository has one site, and publishing from a maintenance branch replaces the default branch's.
