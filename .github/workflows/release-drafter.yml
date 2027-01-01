@@ -11,12 +11,16 @@ on:
 jobs:
   update_release_draft:
     runs-on: ubuntu-latest
+    # Two runs at once can each create a draft for the same version.
+    concurrency:
+      group: release-drafter-${{ github.ref }}
+      cancel-in-progress: false
     # The draft release needs contents: write, reading merged pull requests
     # needs pull-requests: read. Every calling repo grants both by default.
     permissions:
       contents: write
       pull-requests: read
     steps:
-      - uses: release-drafter/release-drafter@v8.0.0
+      - uses: release-drafter/release-drafter@v8.1.0
         with:
           config-name: ${{ inputs.config-name }}

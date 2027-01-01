@@ -77,9 +77,14 @@ group-changes:
 # pr-template and falls back to its default change-template, so this file works with both.
 pr-template: '- $CHANGE_TITLE ($PR_NUMBERS) @$CHANGE_AUTHOR'
 
+# Replace only the text between the release-drafter:start and release-drafter:end comments of a draft,
+# so a summary written above them survives the next run. Needs Release Drafter 8.1; 8.0 ignores it
+# and overwrites the whole draft.
+preserve-manual-content: true
+
 # $RESOLVED_TAG is the tag-template a repo sets, so the link includes its prefix.
 template: |
-  <!-- Optional: add a release summary here -->
+  <!-- Write the release summary above this block; the text inside it is replaced on every run. -->
   $CHANGES
 
   [Full changelog](https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...$RESOLVED_TAG)
